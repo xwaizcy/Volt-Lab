@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - VoltLab Admin</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="container">
+        <a href="index.html" class="brand">
+            <div class="logo">⚡</div>
+            <div>
+                <h1>VOLT<span style="color:var(--accent)">LAB</span></h1>
+                <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">Build. Innovate. Automate.</div>
+            </div>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Produk</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <span style="color: var(--muted); margin-right: 16px;">👤 Admin</span>
+            <a href="login.html" class="btn btn-secondary btn-sm">Logout</a>
+        </div>
+    </header>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container container">
+        <!-- Sidebar -->
+        <aside class="sidebar" style="position: sticky; top: 80px;">
+            <div class="sidebar-title" style="font-size: 11px; text-transform: uppercase; color: var(--muted); margin-bottom: 16px;">Menu</div>
+            <ul class="sidebar-menu" style="list-style: none; padding: 0; margin: 0;">
+                <li><a href="dashboard.html" class="active" style="display: flex; align-items: center; gap: 12px; padding: 12px; color: var(--accent); text-decoration: none; border-radius: 8px; background: rgba(47, 179, 255, 0.1);">📊 Dashboard</a></li>
+                <li><a href="data-product.html" style="display: flex; align-items: center; gap: 12px; padding: 12px; color: var(--muted); text-decoration: none; border-radius: 8px;">📦 Data Produk</a></li>
+                <li><a href="data-category.html" style="display: flex; align-items: center; gap: 12px; padding: 12px; color: var(--muted); text-decoration: none; border-radius: 8px;">📋 Data Kategori</a></li>
+                <li><a href="data-user.html" style="display: flex; align-items: center; gap: 12px; padding: 12px; color: var(--muted); text-decoration: none; border-radius: 8px;">👥 Data User</a></li>
+                <li><a href="settings.html" style="display: flex; align-items: center; gap: 12px; padding: 12px; color: var(--muted); text-decoration: none; border-radius: 8px;">⚙️ Settings</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <h2 style="margin-top: 0; margin-bottom: 24px;">Dashboard</h2>
+
+            <!-- Stats Cards -->
+            <div class="card-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px;">
+                <div class="stat-card" style="background: linear-gradient(135deg, rgba(47, 179, 255, 0.1), rgba(37, 208, 124, 0.05)); padding: 20px; border-radius: 10px; border: 1px solid rgba(47, 179, 255, 0.2);">
+                    <div class="stat-label" style="color: var(--muted); font-size: 12px; margin-bottom: 8px;">Total Produk</div>
+                    <div style="font-size: 32px; font-weight: 700; color: var(--accent); margin-bottom: 8px;">1.256</div>
+                    <div style="font-size: 12px; color: var(--success);">↑ 12% dari bulan lalu</div>
+                </div>
+
+                <div class="stat-card" style="background: linear-gradient(135deg, rgba(47, 179, 255, 0.1), rgba(37, 208, 124, 0.05)); padding: 20px; border-radius: 10px; border: 1px solid rgba(47, 179, 255, 0.2);">
+                    <div class="stat-label" style="color: var(--muted); font-size: 12px; margin-bottom: 8px;">Total Kategori</div>
+                    <div style="font-size: 32px; font-weight: 700; color: var(--accent); margin-bottom: 8px;">8</div>
+                    <div style="font-size: 12px; color: var(--success);">Kategori aktif</div>
+                </div>
+
+                <div class="stat-card" style="background: linear-gradient(135deg, rgba(47, 179, 255, 0.1), rgba(37, 208, 124, 0.05)); padding: 20px; border-radius: 10px; border: 1px solid rgba(47, 179, 255, 0.2);">
+                    <div class="stat-label" style="color: var(--muted); font-size: 12px; margin-bottom: 8px;">Total User</div>
+                    <div style="font-size: 32px; font-weight: 700; color: var(--accent); margin-bottom: 8px;">45</div>
+                    <div style="font-size: 12px; color: var(--success);">↑ 8% dari bulan lalu</div>
+                </div>
+
+                <div class="stat-card" style="background: linear-gradient(135deg, rgba(47, 179, 255, 0.1), rgba(37, 208, 124, 0.05)); padding: 20px; border-radius: 10px; border: 1px solid rgba(47, 179, 255, 0.2);">
+                    <div class="stat-label" style="color: var(--muted); font-size: 12px; margin-bottom: 8px;">Pesanan Hari Ini</div>
+                    <div style="font-size: 32px; font-weight: 700; color: var(--accent); margin-bottom: 8px;">1.256</div>
+                    <div style="font-size: 12px; color: var(--warning);">⚠️ Pending: 8</div>
+                </div>
+            </div>
+
+            <!-- Products Table -->
+            <h3 style="margin-top: 32px; margin-bottom: 16px; font-size: 18px;">Produk Terbaru</h3>
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+                    <thead>
+                        <tr style="background: rgba(47, 179, 255, 0.1);">
+                            <th style="padding: 12px; text-align: left; font-weight: 700; color: var(--accent); border-bottom: 1px solid rgba(255,255,255,0.1);">No</th>
+                            <th style="padding: 12px; text-align: left; font-weight: 700; color: var(--accent); border-bottom: 1px solid rgba(255,255,255,0.1);">Nama Produk</th>
+                            <th style="padding: 12px; text-align: left; font-weight: 700; color: var(--accent); border-bottom: 1px solid rgba(255,255,255,0.1);">Kategori</th>
+                            <th style="padding: 12px; text-align: left; font-weight: 700; color: var(--accent); border-bottom: 1px solid rgba(255,255,255,0.1);">Harga</th>
+                            <th style="padding: 12px; text-align: left; font-weight: 700; color: var(--accent); border-bottom: 1px solid rgba(255,255,255,0.1);">Stok</th>
+                            <th style="padding: 12px; text-align: left; font-weight: 700; color: var(--accent); border-bottom: 1px solid rgba(255,255,255,0.1);">Status</th>
+                            <th style="padding: 12px; text-align: left; font-weight: 700; color: var(--accent); border-bottom: 1px solid rgba(255,255,255,0.1);">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <td style="padding: 12px;">1</td>
+                            <td style="padding: 12px;">Arduino Uno R3</td>
+                            <td style="padding: 12px;">Arduino</td>
+                            <td style="padding: 12px;">Rp 165.000</td>
+                            <td style="padding: 12px;">45</td>
+                            <td style="padding: 12px;"><span style="background: rgba(37, 208, 124, 0.2); color: var(--success); padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;">✓ Aktif</span></td>
+                            <td style="padding: 12px;"><button class="btn btn-sm" style="padding: 6px 10px; font-size: 12px;">Edit</button></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <td style="padding: 12px;">2</td>
+                            <td style="padding: 12px;">ESP32 DevKit V1</td>
+                            <td style="padding: 12px;">Module</td>
+                            <td style="padding: 12px;">Rp 95.000</td>
+                            <td style="padding: 12px;">32</td>
+                            <td style="padding: 12px;"><span style="background: rgba(37, 208, 124, 0.2); color: var(--success); padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;">✓ Aktif</span></td>
+                            <td style="padding: 12px;"><button class="btn btn-sm" style="padding: 6px 10px; font-size: 12px;">Edit</button></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <td style="padding: 12px;">3</td>
+                            <td style="padding: 12px;">Sensor DHT22</td>
+                            <td style="padding: 12px;">Sensor</td>
+                            <td style="padding: 12px;">Rp 65.000</td>
+                            <td style="padding: 12px;">5</td>
+                            <td style="padding: 12px;"><span style="background: rgba(255, 165, 77, 0.2); color: var(--warning); padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;">⚠️ Stok Minim</span></td>
+                            <td style="padding: 12px;"><button class="btn btn-sm" style="padding: 6px 10px; font-size: 12px;">Edit</button></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <td style="padding: 12px;">4</td>
+                            <td style="padding: 12px;">HC-05 Bluetooth</td>
+                            <td style="padding: 12px;">Module</td>
+                            <td style="padding: 12px;">Rp 75.000</td>
+                            <td style="padding: 12px;">0</td>
+                            <td style="padding: 12px;"><span style="background: rgba(255, 107, 107, 0.2); color: var(--danger); padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;">✗ Habis</span></td>
+                            <td style="padding: 12px;"><button class="btn btn-sm" style="padding: 6px 10px; font-size: 12px;">Edit</button></td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px;">5</td>
+                            <td style="padding: 12px;">LED RGB Strip</td>
+                            <td style="padding: 12px;">Komponen</td>
+                            <td style="padding: 12px;">Rp 45.000</td>
+                            <td style="padding: 12px;">78</td>
+                            <td style="padding: 12px;"><span style="background: rgba(37, 208, 124, 0.2); color: var(--success); padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;">✓ Aktif</span></td>
+                            <td style="padding: 12px;"><button class="btn btn-sm" style="padding: 6px 10px; font-size: 12px;">Edit</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="text-align: right; margin-top: 20px;">
+                <a href="data-product.html" class="btn" style="font-size: 14px;">Lihat Semua Produk →</a>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="container" style="margin-top: 60px;">
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h3>Tentang VoltLab</h3>
+                <p>VoltLab adalah toko online terpercaya untuk komponen elektronik dan alat DIY dengan harga terbaik dan kualitas terjamin.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Menu</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Informasi</h3>
+                <ul>
+                    <li><a href="#">Tentang Kami</a></li>
+                    <li><a href="#">Kebijakan Privasi</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Kontak</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li>📧 info@voltlab.id</li>
+                    <li>📱 +62 812-3456-7890</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 VoltLab Admin Panel. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
+<body>
+    <!-- Header -->
+    <header class="container">
+        <a href="index.html" class="brand">
+            <div class="logo">⚡</div>
+            <h1>VOLTLAB</h1>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Produk</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <span style="color: var(--muted); margin-right: 16px;">👤 Admin</span>
+            <a href="login.html" class="btn btn-secondary btn-sm">Logout</a>
+        </div>
+    </header>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-title">Menu</div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html" class="active">📊 Dashboard</a></li>
+                <li><a href="data-product.html">📦 Data Produk</a></li>
+                <li><a href="data-category.html">📋 Data Kategori</a></li>
+                <li><a href="data-user.html">👥 Data User</a></li>
+                <li><a href="settings.html">⚙️ Settings</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <h2 style="margin-top: 0;">Dashboard Overview</h2>
+
+            <!-- Stats Cards -->
+            <div class="card-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Produk</div>
+                    <div class="stat-value">1256</div>
+                    <div class="stat-change">↑ 12% dari bulan lalu</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Total Kategori</div>
+                    <div class="stat-value">8</div>
+                    <div class="stat-change">Kategori aktif</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Total User</div>
+                    <div class="stat-value">1256</div>
+                    <div class="stat-change">↑ 45% dari bulan lalu</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Pesanan Hari Ini</div>
+                    <div class="stat-value">24</div>
+                    <div class="stat-change">Pending: 8</div>
+                </div>
+            </div>
+
+            <!-- Data Tables -->
+            <h3 style="margin-top: 32px; margin-bottom: 16px;">Produk Terbaru</h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Produk</th>
+                            <th>Kategori</th>
+                            <th>Harga</th>
+                            <th>Stok</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Arduino Uno R3</td>
+                            <td>Arduino</td>
+                            <td>Rp 165.000</td>
+                            <td>45</td>
+                            <td><span class="badge badge-success">Aktif</span></td>
+                            <td><button class="btn btn-sm">Edit</button> <button class="btn btn-danger btn-sm">Hapus</button></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>ESP32 DevKit V1</td>
+                            <td>Module</td>
+                            <td>Rp 95.000</td>
+                            <td>32</td>
+                            <td><span class="badge badge-success">Aktif</span></td>
+                            <td><button class="btn btn-sm">Edit</button> <button class="btn btn-danger btn-sm">Hapus</button></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Sensor DHT22</td>
+                            <td>Sensor</td>
+                            <td>Rp 65.000</td>
+                            <td>5</td>
+                            <td><span class="badge badge-warning">Stok Minim</span></td>
+                            <td><button class="btn btn-sm">Edit</button> <button class="btn btn-danger btn-sm">Hapus</button></td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>HC-05 Bluetooth</td>
+                            <td>Module</td>
+                            <td>Rp 75.000</td>
+                            <td>0</td>
+                            <td><span class="badge badge-danger">Habis</span></td>
+                            <td><button class="btn btn-sm">Edit</button> <button class="btn btn-danger btn-sm">Hapus</button></td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>LED RGB Strip</td>
+                            <td>Komponen</td>
+                            <td>Rp 45.000</td>
+                            <td>78</td>
+                            <td><span class="badge badge-success">Aktif</span></td>
+                            <td><button class="btn btn-sm">Edit</button> <button class="btn btn-danger btn-sm">Hapus</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="text-align: right; margin-top: 20px;">
+                <a href="data-product.html" class="btn">Lihat Semua Produk →</a>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="container" style="margin-top: 60px;">
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h3>Tentang VoltLab</h3>
+                <p>VoltLab adalah toko online terpercaya untuk komponen elektronik dan alat DIY dengan harga terbaik dan kualitas terjamin.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Menu</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Produk</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Informasi</h3>
+                <ul>
+                    <li><a href="#">Tentang Kami</a></li>
+                    <li><a href="#">Kebijakan Privasi</a></li>
+                    <li><a href="#">Syarat & Ketentuan</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Kontak</h3>
+                <ul>
+                    <li>📧 info@voltlab.id</li>
+                    <li>📱 +62 812-3456-7890</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 VoltLab Admin Panel. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
